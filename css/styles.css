@@ -546,6 +546,69 @@ margin: 25px;
 }
 
 
+.campo-Nombre{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.campo-Nombre input{
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+}
+
+.campo-Usuario{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.campo-Usuario input{
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+}
+
+.campo-Correo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.campo-Correo input{
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+}
+
+.campo-Telefono{
+    display: flex;
+    align-items: center;
+    gap: 8px;    
+}
+
+.campo-Telefono input{
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+}
+
+.campo {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+/* Cuando haces clic en un campo */
+.campo:focus {
+    border-color: #2ECC71;
+}
+
 .campo-contrasena {
     display: flex;
     align-items: center;
@@ -561,13 +624,33 @@ margin: 25px;
 .campo-contrasena input {
     flex: 1;
     min-width: 0;
-    padding: 10px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.campo-contrasena:focus {
+    border-color: #2ECC71;
 }
 
 .campo-confirmarContrasena input {
     flex: 1;
     min-width: 0;
-    padding: 10px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.campo-confirmarContrasena:focus {
+    border-color: #2ECC71;
 }
 
 .campo-contrasena button {

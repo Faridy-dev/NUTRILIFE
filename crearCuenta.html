@@ -25,7 +25,7 @@
             <!-- CAMPO NOMBRE COMPLETO -->
             <label for="Nombre">Nombre Completo :</label>
             <br>
-            <input type="text" name="Nombre" id="Nombre" 
+            <input type="text" name="Nombre" id="Nombre" class="campo"
                 placeholder="Agrega tu nombre" 
                 required autofocus 
                 oninput="this.value=this.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]/g, '').toUpperCase()"> 
@@ -36,37 +36,37 @@
             <!-- CAMPO CORRERO ELECTRONICO -->
             <label for="Correo">Correo Electrónico:</label>
             <br>
-            <input type="email" name="Correo" id="Correo" 
+            <input type="email" name="Correo" id="Correo" class="campo"
                 placeholder="Ejemplo@gmail.com" 
                 required>
             <br>
             <br>
 
-
             <!-- CAMPO NOMBRE DE USUARIO -->
             <label for="NombreUsuario">Nombre de usuario</label>
             <br>
-            <input type="text" name="NombreUsuario" id="NombreUsuario"
-            placeholder="Agrega tu nombre de usuario"
-            required>
+                <input type="text" name="NombreUsuario" id="NombreUsuario" class="campo"
+                placeholder="Agrega tu nombre de usuario"
+                required>
             <br>
             <br>
 
-            
             <!-- CAMPO TELEFONO -->
             <label for="telefono">Teléfono o WhatsApp (Para recordatorios):</label>
             <br>
-            <input type="tel" id="telefono" name="telefono" 
-                placeholder="Ej. 4491234567"
-                minlength="-10" 
-                maxlength="10"
-                pattern="[0-9]{10}"
-                required
-                oninput="this.value=this.value.replace(/[^0-9]/g, '')">
-            <!-- ↑↑↑↑ valida los caracteres que entran y los "elimina" si no coinciden con el rango establecido -->
-            <br>
-            <br>
             
+                <input type="tel" id="telefono" name="telefono" class="campo"
+                    placeholder="Ej. 4491234567"
+                    minlength="-10" 
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    required
+                    oninput="this.value=this.value.replace(/[^0-9]/g, '')">
+                <!-- ↑↑↑↑ valida los caracteres que entran y los "elimina" si no coinciden con el rango establecido -->
+
+            <br>
+            <br>
+
             <!-- CAMPO CONTRASEÑA -->
             <label for="contrasena">Contraseña:</label>
             <br>
@@ -104,7 +104,7 @@
                 <p>
                 ¿Ya tienes cuenta? 
                 </p>
-                <a href="crearCuenta.html">Inicia Sesión</a>
+                <a href="iniciarSesion.html">Inicia Sesión</a>
             </div>
 <script src="js/script.js"></script>
 </body>
