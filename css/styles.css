@@ -547,55 +547,6 @@ margin: 25px;
     margin-bottom: 20px;
 }
 
-
-.campo-Nombre{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.campo-Nombre input{
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-}
-
-.campo-Usuario{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.campo-Usuario input{
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-}
-
-.campo-Correo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.campo-Correo input{
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-}
-
-.campo-Telefono{
-    display: flex;
-    align-items: center;
-    gap: 8px;    
-}
-
-.campo-Telefono input{
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-}
-
 .campo {
     width: 100%;
     padding: 12px;
