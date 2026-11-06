@@ -20,7 +20,7 @@
         </header>
 
         <!-- FORMULARIO PARA CREAR LA CUENTA -->
-        <form action="" method="get">
+        <form id="formularioRegistro">
             
             <!-- CAMPO NOMBRE COMPLETO -->
             <label for="Nombre">Nombre Completo :</label>
@@ -73,7 +73,7 @@
             <div class="campo-contrasena">
                 <input type="password" id="contrasena"
                 name="contrasena"
-                placeholder="Contraseña">
+                placeholder="Contraseña" required>
 
             <button type="button" id="btnOjo"
                 aria-label="Mostrar contraseñas">
@@ -93,7 +93,7 @@
             <div class="campo-confirmarContrasena">
                 <input type="password" id="confirmarContrasena"
                 name="confirmarContrasena"
-                placeholder="Confirma tu contraseña">
+                placeholder="Confirma tu contraseña" required>
             </div>
             <br>
 
@@ -106,6 +106,8 @@
                 </p>
                 <a href="iniciarSesion.html">Inicia Sesión</a>
             </div>
-<script src="js/script.js"></script>
+        </form>
+    </main>
+    <script src="js/script.js"></script>
 </body>
 </html>

@@ -12,15 +12,15 @@
         <div class ="logo">Nutrilife </div>
         <nav>
             <a href="index.html">Inicio</a>
-            <a href="#">Sobre Mí</a>
-            <a href="#">Enfoque</a>
-            <a href="#">Agendar cita</a>
-            <a href="#">Mis citas</a>
-            <a href="#">Preguntas Frecuentes</a>
+            <a href="sobremi.html">Sobre Mí</a>
+            <a href="EnfoqueNutricional.html">Enfoque</a>
+            <a href="agendarCita.html">Agendar cita</a>
+            <a href="misCitas.html">Mis citas</a>
+            <a href="preguntasfrecuentes.html">Preguntas Frecuentes</a>
         </nav>
         <div>
-            <a href="#" class="btn-login">Iniciar Sesión</a>
-            <a href="#"  class="btn-registro">Crear Cuenta</a>
+            <a href="iniciarSesion.html" class="btn-login">Iniciar Sesión</a>
+            <a href="crearCuenta.html"  class="btn-registro">Crear Cuenta</a>
         </div>
     </header>
 
@@ -34,7 +34,7 @@
     <div class="contenidoCita">
     <!-- PANEL DE LA IZQUIERDA -->
         <main class="form_Cita">
-            <h3>Tu Próxima Cita Activa</h3>
+            <h3 id="estadoCita">Sin cita agendada</h3>
             <div class="nutrioloCita">
                 <div class="avatarNutriologa">
                     <img src="img/nutri.jpg" alt="Lic. Brenda Segovia" class="avarNutri">
@@ -50,17 +50,17 @@
                 <div class="infoCita">
                     <span>FECHA PROGRAMADA</span>
                     <br>
-                    <b>Mié, 7 Oct 2026</b>
+                    <b id="citaFecha">Sin cita agendada</b>
                 </div>
                 <div class="infoCita">
                     <span>HORA DE CONSULTA</span>
                     <br>
-                    <b>11:00 AM (45min)</b>
+                    <b id="citaHora">-</b>
                 </div>
                 <div class="infoCita">
                     <span>MODALIDAD</span>
                     <br>
-                    <strong>💻 En Línea</strong>
+                    <strong id="citaModalidad">-</strong>
                 </div>
             </div>
             <div class="btnMisCitas">
@@ -72,7 +72,7 @@
                 <p>
                     ℹ️ Puedes cancelar o reprogramar esta cita sin penalización hasta 24 horas antes del horario programado.
                 </p>
-                <b>Límite de cancelación: Martes 6 de Octubre a las 11:00 AM.</b>
+                <b id="limiteCancelacion">-</b>
             </div>
         </main>
 
@@ -97,9 +97,10 @@
 
             </aside>
     </div>       
-    <button class="btnAgendarNuevaCita">
+    <!-- PARA IR A LA PAGINA DE AGENDAR UNA NUEVA CITA -->
+    <a href="agendarCita.html" class="btnAgendarNuevaCita">
         + Agendar Nueva Cita
-    </button>
-
+    </a>
+<script src="js/script.js"></script>
 </body>
 </html>

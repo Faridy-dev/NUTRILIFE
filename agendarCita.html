@@ -12,15 +12,15 @@
         <div class ="logo">Nutrilife </div>
         <nav>
             <a href="index.html">Inicio</a>
-            <a href="#">Sobre Mí</a>
-            <a href="#">Enfoque</a>
-            <a href="#">Agendar cita</a>
-            <a href="#">Mis citas</a>
-            <a href="#">Preguntas Frecuentes</a>
+            <a href="sobremi.html">Sobre Mí</a>
+            <a href="EnfoqueNutricional.html">Enfoque</a>
+            <a href="agendarCita.html">Agendar cita</a>
+            <a href="misCitas.html">Mis citas</a>
+            <a href="preguntasfrecuentes.html">Preguntas Frecuentes</a>
         </nav>
         <div>
-            <a href="#" class="btn-login">Iniciar Sesión</a>
-            <a href="#"  class="btn-registro">Crear Cuenta</a>
+            <a href="iniciarSesion.html" class="btn-login">Iniciar Sesión</a>
+            <a href="crearCuenta.html"  class="btn-registro">Crear Cuenta</a>
         </div>
     </header>
 
@@ -37,46 +37,28 @@
         <main class="form_Cita">
             <h3>1. Selecciona Fecha y Hora</h3>
             <div class="mesCalendario">
-                <button type="button" class="flechaMes">&lsaquo;</button>
-                <strong>Octubre 2026</strong>
-                <button type="button" class="flechaMes">&rsaquo;</button>
+                <button type="button" class="flechaMes" id="mesAnterior">&lsaquo;</button>
+                <strong id="tituloMes"></strong>
+                <button type="button" class="flechaMes" id="mesSiguiente">&rsaquo;</button>
             </div>
-            <div class="diasCalendario">
-                <button type="button" class="dia deshabilitado">
-                    <span>LUN</span><strong>5</strong>
-                </button>
-                <button type="button" class="dia deshabilitado">
-                    <span>MAR</span><strong>6</strong>
-                </button>
-                <button type="button" class="dia seleccionado">
-                    <span>MIÉ</span><strong>7</strong>
-                </button>
-                <button type="button" class="dia">
-                    <span>JUE</span><strong>8</strong>
-                </button>
-                <button type="button" class="dia">
-                    <span>VIE</span><strong>9</strong>
-                </button>
-                <button type="button" class="dia">
-                    <span>SÁB</span><strong>10</strong>
-                </button>
-                <button type="button" class="dia deshabilitado">
-                    <span>DOM</span><strong>11</strong>
-                </button>
-            </div>
+            <div class="calendario">
+    <!-- Aquí van los nombres de los días -->
+    <div class="encabezadoCalendario">
+                <span>Dom</span>
+        <span>Lun</span>
+        <span>Mar</span>
+        <span>Mié</span>
+        <span>Jue</span>
+        <span>Vie</span>
+        <span>Sáb</span>
+    </div>
+            <!-- fechas del mes Calendario -->
+     <div class="diasCalendario"></div>
+</div>
             <p class="etiquetaHorario">
-                Horarios disponibles para el Miércoles 7 de Octubre:
+                Selecciona un dia para ver los horarios
             </p>
-            <div class="horarios">
-                <button type="button" class="hora">09:00 AM</button>
-                <button type="button" class="hora seleccionado">
-                    11:00 AM
-                </button>
-                <button type="button" class="hora deshabilitado">
-                    04:00 PM (Ocupado)
-                </button>
-                <button type="button" class="hora">05:30 PM</button>
-            </div>
+            <div class="horarios"></div>
             <h3>2. Selecciona la Modalidad</h3>
             <div class="modalidades">
                 <button type="button" class="modalidad seleccionado">
@@ -127,15 +109,15 @@
 
             <div class="detalleCita">
                 <p>📅 <span>Fecha:</span>
-                    <strong>Miércoles, 7 de Octubre de 2026</strong>
+                    <strong id="resumenFecha">Sin Confirmar</strong>
                 </p>
 
                 <p>⏰ <span>Hora:</span>
-                    <strong>11:00 AM</strong>
+                    <strong id="resumenHora">sin Confirmar</strong>
                 </p>
 
                 <p>📍 <span>Modalidad:</span>
-                    <strong class="textoVerde">En Línea (Videollamada)</strong>
+                    <strong id="resumenModalidad" class="textoVerde">sin Confirmar</strong>
                 </p>
             </div>
 
@@ -149,5 +131,6 @@
         </aside>
     </div>
 </section>
+<script src="js/script.js"></script>
 </body>
 </html>
