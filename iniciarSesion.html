@@ -20,7 +20,7 @@
         </header>
 
         <!-- FORMULARIO PARA CREAR LA CUENTA -->
-        <form id="formularioInicioSesion">
+        <form id="formularioInicioSesion" action="validarUsuario.php" method="POST">
             
             <!-- CAMPO CORRERO ELECTRONICO -->
             <label for="Correo">Correo Electrónico</label>
@@ -37,7 +37,7 @@
             <div class="campo-contrasena">
                 <input type="password" id="contrasena"
                 name="contrasena"
-                placeholder="Contraseña">
+                placeholder="Contraseña" required>
 
             <button type="button" id="btnOjo"
                 aria-label="Mostrar contraseñas">

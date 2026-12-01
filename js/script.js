@@ -9,7 +9,20 @@ if (navbarPlaceholder) {
       return response.text();
     })
     .then((html) => {
+
+      // INSERTAR EL HTML DE LA BARRA DE NAVEGACION EN LA PAGINA
       navbarPlaceholder.innerHTML = html;
+
+      // AGREGAR EL ACCESO A HORARIOS PARA EL NUTRIÓLOGO
+      if (navbarPlaceholder.dataset.nutriologo === "1") {
+        const navegacion = navbarPlaceholder.querySelector("nav");
+        if (navegacion) {
+          const enlaceHorarios = document.createElement("a");
+          enlaceHorarios.href = "horariosNutriologo.php";
+          enlaceHorarios.textContent = "Mis horarios";
+          navegacion.appendChild(enlaceHorarios);
+        }
+      }
     })
     .catch((error) => {
       console.error("Error al cargar la barra de navegación.", error);
@@ -73,6 +86,8 @@ if (formularioRegistro && campo && confirmar) {
 const contenedorDias=document.querySelector(".diasCalendario");
 const fechaCalendario=new Date();
 function mostrarCalendario() {
+  
+  // VACIAR LOS DIAS ANTERIORES ANTES DE GENERAR EL MES
   contenedorDias.innerHTML="";
 
   const tituloMes = document.querySelector("#tituloMes");
@@ -226,14 +241,7 @@ localStorage.setItem("cita", JSON.stringify(cita));
  botonConfirmar.textContent="Cita Confirmada";
   });
 }
-// IR A MIS CITAS AL ENVIAR EL FORMULARIO DE INICIO DE SESION
-const formularioInicioSesion=document.querySelector("#formularioInicioSesion");
-if(formularioInicioSesion){
-  formularioInicioSesion.addEventListener("submit",function(evento){
-    evento.preventDefault();
-  window.location.href="misCitas.html";
-  });
-}
+
 // PARA MOSTRAR LA CITA AGENDAD EN LA INTERFAZ MIS CITAS
 const citaFecha = document.querySelector("#citaFecha");
 

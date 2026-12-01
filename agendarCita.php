@@ -1,3 +1,19 @@
+<?php
+// COMPROBAR QUE EL USUARIO HAYA INICIADO SESIÓN
+session_start();
+
+if (!isset($_SESSION["usuario_id"], $_SESSION["rol"])) {
+    header("Location: iniciarSesion.html");
+    exit;
+}
+
+// PERMITIR EL ACCESO A PACIENTES Y NUTRIÓLOGOS
+if ($_SESSION["rol"] !== "Paciente" && $_SESSION["rol"] !== "Nutriologo") {
+    exit("No tienes permiso para acceder a esta página.");
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,18 +21,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agendar cita</title>
     <link rel="stylesheet" href="css/styles.css">
+   
 </head>
 <body>
     <!-- //ESTA ES LA BARRA DE NAVEGACIÓN -->
         <header class="navbar">
         <div class ="logo">Nutrilife </div>
         <nav>
-            <a href="index.html">Inicio</a>
+            <a href="index.php">Inicio</a>
             <a href="sobremi.html">Sobre Mí</a>
             <a href="EnfoqueNutricional.html">Enfoque</a>
-            <a href="agendarCita.html">Agendar cita</a>
-            <a href="misCitas.html">Mis citas</a>
+            <a href="agendarCita.php">Agendar cita</a>
+            <a href="misCitas.php">Mis citas</a>
             <a href="preguntasfrecuentes.html">Preguntas Frecuentes</a>
+             <a href="cerrarSesion.php">Cerrar sesión</a>
         </nav>
         <div>
             <a href="iniciarSesion.html" class="btn-login">Iniciar Sesión</a>

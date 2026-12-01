@@ -1,0 +1,34 @@
+/* DISEÑO DE LA PÁGINA DE HORARIOS DEL NUTRIÓLOGO */
+.horarios-panel { max-width: 1250px; }
+.horarios-distribucion { display: grid; grid-template-columns: 2fr 1.05fr; gap: 22px; align-items: start; }
+.tarjeta-horarios { background: #fff; border: 1px solid #e1e6ea; border-radius: 14px; padding: 30px; box-sizing: border-box; }
+.tarjeta-horarios h2 { font-size: 19px; margin: 0 0 10px; }
+.tarjeta-horarios h3 { font-size: 15px; margin: 0; }
+.texto-ayuda { color: #74808c; font-size: 14px; line-height: 1.5; }
+.dias-laborales { border: 0; padding: 0; margin: 24px 0; display: flex; flex-wrap: wrap; gap: 9px; }
+.dias-laborales legend { font-weight: bold; font-size: 14px; margin-bottom: 10px; }
+.dias-laborales label { background: #f7f8fa; border: 1px solid #e1e6ea; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.dias-laborales input { accent-color: #2ecc71; }
+.titulo-bloques { border-top: 1px solid #e1e6ea; padding-top: 20px; display: flex; justify-content: space-between; gap: 10px; }
+.titulo-bloques span { font-size: 13px; color: #74808c; }
+.fila-bloque { display: grid; grid-template-columns: 90px 1fr 1fr; align-items: end; gap: 15px; margin-top: 15px; }
+.fila-bloque strong { align-self: center; font-size: 14px; }
+.fila-bloque label, .campos-bloqueo label { display: grid; gap: 7px; color: #65717c; font-size: 13px; }
+.fila-bloque input, .campos-bloqueo input, .campos-bloqueo select { width: 100%; box-sizing: border-box; background: #f8f9fa; border: 1px solid #dbe1e6; border-radius: 7px; padding: 11px; color: #273238; font: inherit; }
+.acciones-horario { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.acciones-horario button { border-radius: 8px; padding: 12px 16px; font-weight: bold; font-size: 14px; }
+.boton-principal-horario { background: #2ecc71; border: 1px solid #2ecc71; color: #fff; }
+.boton-secundario-horario { background: #fff; border: 1px solid #2ecc71; color: #159c55; }
+.acciones-horario button:disabled { opacity: .65; cursor: not-allowed; }
+.campos-bloqueo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.resumen-vacio { background: #f5f6f8; border-radius: 8px; color: #74808c; font-size: 14px; padding: 20px; margin-top: 22px; }
+.nota-diseno { color: #74808c; font-size: 13px; margin: 20px 0; }
+@media (max-width: 800px) {
+    .horarios-distribucion { grid-template-columns: 1fr; }
+    .fila-bloque { grid-template-columns: 1fr 1fr; }
+    .fila-bloque strong { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+    .tarjeta-horarios { padding: 20px; }
+    .campos-bloqueo { grid-template-columns: 1fr; }
+}
