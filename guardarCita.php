@@ -155,7 +155,8 @@ if ($_SESSION["rol"] === "Nutriologo") {
     $sqlPaciente = "SELECT p.id
         FROM tb_paciente AS p
         INNER JOIN tb_usuario AS u ON p.id_tb_usuario = u.id
-        WHERE p.id = ? AND u.activo = 1";
+        INNER JOIN cat_rol AS r ON u.id_cat_rol = r.id
+        WHERE p.id = ? AND u.activo = 1 AND r.descripcion = 'Paciente' AND r.activo = 1";
 } else {
     // EL PACIENTE AGENDA PARA SÍ MISMO
     $idBusqueda = (int) $_SESSION["usuario_id"];
@@ -163,7 +164,8 @@ if ($_SESSION["rol"] === "Nutriologo") {
     $sqlPaciente = "SELECT p.id
         FROM tb_paciente AS p
         INNER JOIN tb_usuario AS u ON p.id_tb_usuario = u.id
-        WHERE u.id = ? AND u.activo = 1";
+        INNER JOIN cat_rol AS r ON u.id_cat_rol = r.id
+        WHERE u.id = ? AND u.activo = 1 AND r.descripcion = 'Paciente' AND r.activo = 1";
 }
 
 // COMPROBAR QUE EL PERFIL DEL PACIENTE EXISTA Y ESTÉ ACTIVO

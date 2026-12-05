@@ -74,7 +74,9 @@ if ($_SESSION["rol"] === "Nutriologo") {
             ON paciente.id_tb_usuario = usuario.id
         INNER JOIN tb_persona AS persona
             ON usuario.id_tb_persona = persona.id
+        INNER JOIN cat_rol AS rol ON usuario.id_cat_rol = rol.id
         WHERE usuario.activo = 1
+          AND rol.descripcion = 'Paciente' AND rol.activo = 1
         ORDER BY persona.nombre_completo";
 
     $pacientes = $db->query($sqlPacientes);
