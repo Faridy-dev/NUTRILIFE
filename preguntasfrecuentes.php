@@ -1,3 +1,14 @@
+<?php
+// COMPROBAR QUE LA PERSONA HAYA INICIADO SESIÓN
+session_start();
+if (!isset($_SESSION["usuario_id"], $_SESSION["rol"])) {
+    header("Location: iniciarSesion.html");
+    exit;
+}
+require "conexion.php";
+require "verificarCuentaActiva.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,10 +16,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preguntas Frecuentes - Nutrilife</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/mensajes.js" defer></script>
 </head>
 <body>
 
-    <div id="navbar-placeholder"></div>
+    <div id="navbar-placeholder"
+     data-sesion="<?php echo isset($_SESSION['usuario_id']) ? '1' : '0'; ?>"
+     data-usuario="<?php echo htmlspecialchars($_SESSION['nombre_usuario'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+     data-paciente="<?php echo ($_SESSION['rol'] ?? '') === 'Paciente' ? '1' : '0'; ?>"
+     data-nutriologo="<?php echo ($_SESSION['rol'] ?? '') === 'Nutriologo' ? '1' : '0'; ?>"
+     data-administrador="<?php echo ($_SESSION['rol'] ?? '') === 'Administrador' ? '1' : '0'; ?>">
+</div>
 
     <!-- Contenedor general en dos columnas para aprovechar el espacio -->
     <div class="faq-layout-principal">
@@ -46,7 +64,7 @@
                     <span class="flecha">v</span>
                 </div>
                 <div class="faq-content">
-                    <p>Puedes cancelar o reprogramar tu cita con al menos 24 horas de anticipación desde tu panel de paciente.</p>
+                    <p>Puedes cancelar tu cita desde tu panel de paciente. Para reprogramarla, contacta a tu nutrióloga y agenda una nueva fecha.</p>
                 </div>
             </div>
 
@@ -56,7 +74,7 @@
                     <span class="flecha">v</span>
                 </div>
                 <div class="faq-content"> 
-                    <p>Las cancelaciones realizadas fuera de tiempo se considerarán como cita efectuada y no podrán ser reembolsadas ni reagendadas sin costo.</p>
+                    <p>Puedes cancelar con menos de 24 horas, pero deberás pagar la consulta; si ya la pagaste, no será reembolsable.</p>
                 </div>
             </div>
 
@@ -66,7 +84,7 @@
                     <span class="flecha">v</span>
                 </div>
                 <div class="faq-content"> 
-                    <p>El sistema te enviará una notificación automática y un correo electrónico 24 horas antes y 1 hora antes de tu consulta programada.</p>
+                    <p>Por ahora los avisos se coordinan directamente con tu nutrióloga. Puedes consultar tus próximas citas en el sistema.</p>
                 </div>
             </div>
 

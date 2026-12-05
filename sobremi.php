@@ -1,3 +1,14 @@
+<?php
+// COMPROBAR QUE LA PERSONA HAYA INICIADO SESIÓN
+session_start();
+if (!isset($_SESSION["usuario_id"], $_SESSION["rol"])) {
+    header("Location: iniciarSesion.html");
+    exit;
+}
+require "conexion.php";
+require "verificarCuentaActiva.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,10 +16,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre Mí- Nutrilife</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/mensajes.js" defer></script>
 </head>
 <body>
       
-    <div id="navbar-placeholder"></div>
+    <div id="navbar-placeholder"
+     data-sesion="<?php echo isset($_SESSION['usuario_id']) ? '1' : '0'; ?>"
+     data-usuario="<?php echo htmlspecialchars($_SESSION['nombre_usuario'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+     data-paciente="<?php echo ($_SESSION['rol'] ?? '') === 'Paciente' ? '1' : '0'; ?>"
+     data-nutriologo="<?php echo ($_SESSION['rol'] ?? '') === 'Nutriologo' ? '1' : '0'; ?>"
+     data-administrador="<?php echo ($_SESSION['rol'] ?? '') === 'Administrador' ? '1' : '0'; ?>">
+</div>
+
 <!-- Esta es la parte donde va todo el texto -->
     <main class="main-container">
         <div class="profile-card">

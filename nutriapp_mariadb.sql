@@ -160,12 +160,21 @@ CREATE TABLE tb_nutriologo (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Identificador interno del nutriologo.',
   id_tb_usuario INT UNSIGNED NOT NULL COMMENT 'Cuenta de usuario asociada al nutriologo.',
   cedula VARCHAR(50) NOT NULL COMMENT 'Cedula profesional de nutriologo.',
+  acepta_citas BOOLEAN NOT NULL DEFAULT TRUE COMMENT 'Indica si el nutriologo acepta citas nuevas.',
   PRIMARY KEY (id),
   UNIQUE KEY uq_nutriologo_usuario (id_tb_usuario),
   UNIQUE KEY uq_nutriologo_cedula (cedula),
   CONSTRAINT fk_nutriologo_usuario
     FOREIGN KEY (id_tb_usuario) REFERENCES tb_usuario (id)
 ) ENGINE=InnoDB COMMENT='Nutriologo que puede dar consulta y generar planes alimenticios.';
+
+CREATE TABLE tb_nutriologo_consultorio (
+  id_tb_nutriologo INT UNSIGNED NOT NULL,
+  id_cat_consultorio INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id_tb_nutriologo, id_cat_consultorio),
+  FOREIGN KEY (id_tb_nutriologo) REFERENCES tb_nutriologo (id),
+  FOREIGN KEY (id_cat_consultorio) REFERENCES cat_consultorio (id)
+) ENGINE=InnoDB COMMENT='Consultorios asignados a cada nutriologo.';
 
 CREATE TABLE tb_paciente (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Identificador interno del paciente.',

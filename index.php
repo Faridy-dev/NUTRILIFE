@@ -6,9 +6,13 @@ if (!isset($_SESSION["usuario_id"])) {
     header("Location: iniciarSesion.html");
     exit;
 }
+
+// COMPROBAR QUE LA CUENTA SIGA ACTIVA
+require "conexion.php";
+require "verificarCuentaActiva.php";
 ?>
 
-<p>Tu rol es: <?php echo htmlspecialchars($_SESSION["rol"]); ?></p>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,12 +20,18 @@ if (!isset($_SESSION["usuario_id"])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NUTRILIFE-Lic. Brenda Segovia</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/mensajes.js" defer></script>
 </head>
 <body>
-    <div id="navbar-placeholder" data-nutriologo="<?php echo (isset($_SESSION['rol']) && $_SESSION['rol'] === 'Nutriologo') ? '1' : '0'; ?>"></div>
+    <div id="navbar-placeholder" data-nutriologo="<?php echo (isset($_SESSION['rol']) && $_SESSION['rol'] === 'Nutriologo') ? '1' : '0'; ?>"
+     data-administrador="<?php echo (isset($_SESSION['rol']) && $_SESSION['rol'] === 'Administrador') ? '1' : '0'; ?>"
+     data-paciente="<?php echo (isset($_SESSION['rol']) && $_SESSION['rol'] === 'Paciente') ? '1' : '0'; ?>"
+     data-usuario="<?php echo htmlspecialchars($_SESSION['nombre_usuario'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+     data-sesion="1">
+    </div>
     <section class="hero">
         <div class="hero-texto">
-        <h1>Nutrióloga Lic0. Brenda Segovia</h1>
+        <h1>Nutrióloga Lic. Brenda Segovia</h1>
         <h2>Logra tu objetivo y mejora tu estilo de vida</h2>
         <p>"No comas menos, come mejor"</p>
         <p>Planes de Alimnetación 100% personalizados, sin dietas restrictivas ni rebotes.</p>

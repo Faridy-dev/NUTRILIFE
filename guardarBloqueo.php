@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/components/funcionesMensaje.php";
 
 // COMPROBAR QUE EL NUTRIÓLOGO HAYA INICIADO SESIÓN
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -18,6 +19,15 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit("Abre la página de Mis horarios.");
 }
 
+// LA CONFIRMACIÓN TIENE SU PROPIO TOKEN; EL FORMULARIO INICIAL USA EL DEL HORARIO
+if (empty($bloqueoConfirmado)) {
+    $tokenHorario = $_POST["token_horario"] ?? "";
+    if (!is_string($tokenHorario) || !isset($_SESSION["token_horario"]) || !hash_equals($_SESSION["token_horario"], $tokenHorario)) {
+        http_response_code(403);
+        exit("La solicitud no es válida.");
+    }
+}
+
 // RECIBIR LOS DATOS DEL BLOQUEO
 $fecha = $_POST["fecha_bloqueo"] ?? "";
 $tipo = $_POST["tipo_bloqueo"] ?? "";
@@ -31,31 +41,35 @@ date_default_timezone_set("America/Mexico_City");
 $fechaValida = DateTime::createFromFormat("!Y-m-d", $fecha);
 
 if (!$fechaValida || $fechaValida->format("Y-m-d") !== $fecha) {
-    exit("Selecciona una fecha válida.");
+    notificarYVolver("Selecciona una fecha válida.", "horariosNutriologo.php");
 }
 
 // IMPEDIR QUE SE BLOQUEEN FECHAS PASADAS
 if ($fecha < date("Y-m-d")) {
-    exit("No puedes bloquear una fecha pasada.");
+    notificarYVolver("No puedes bloquear una fecha pasada.", "horariosNutriologo.php");
 }
 
 // COMPROBAR QUE EL TIPO DE BLOQUEO SEA VÁLIDO
 if ($tipo !== "dia_completo" && $tipo !== "horario") {
-    exit("Selecciona un tipo de bloqueo válido.");
+    notificarYVolver("Selecciona un tipo de bloqueo válido.", "horariosNutriologo.php");
 }
 
 // VALIDAR LAS HORAS SI SE ELIGIÓ UN HORARIO ESPECÍFICO
 if ($tipo === "horario") {
     if ($inicio === "" || $fin === "") {
-        exit("Escribe la hora de inicio y la hora de fin.");
+        notificarYVolver("Escribe la hora de inicio y la hora de fin.", "horariosNutriologo.php");
     }
 
     if ($fin <= $inicio) {
-        exit("La hora de fin debe ser posterior a la hora de inicio.");
+        notificarYVolver("La hora de fin debe ser posterior a la hora de inicio.", "horariosNutriologo.php");
     }
 }
 // CONECTAR CON LA BASE DE DATOS
 require "conexion.php";
+
+
+// COMPROBAR QUE LA CUENTA SIGA ACTIVA
+require "verificarCuentaActiva.php";
 
 // BUSCAR EL PERFIL DEL NUTRIÓLOGO QUE INICIÓ SESIÓN
 $sql = "SELECT id FROM tb_nutriologo WHERE id_tb_usuario = ?";
@@ -71,6 +85,16 @@ if (!$nutriologo) {
 }
 
 $idNutriologo = $nutriologo["id"];
+
+// RESERVAR EL PERFIL PARA QUE UNA CITA NUEVA NO SE GUARDE DURANTE LA COMPROBACIÓN
+$db->begin_transaction();
+$stmtCandado = $db->prepare("SELECT id FROM tb_nutriologo WHERE id = ? FOR UPDATE");
+$stmtCandado->bind_param("i", $idNutriologo);
+$stmtCandado->execute();
+if (!$stmtCandado->get_result()->fetch_assoc()) {
+    $db->rollback();
+    notificarYVolver("No se encontró el perfil del nutriólogo.", "horariosNutriologo.php");
+}
 
 // PREPARAR LOS DATOS SEGÚN EL TIPO DE BLOQUEO
 if ($tipo === "dia_completo") {
@@ -96,7 +120,7 @@ if ($todoElDia === 1) {
 }
 
 // BUSCAR CITAS ACTIVAS QUE SE CRUCEN CON EL BLOQUEO
-$sqlCitas = "SELECT c.inicio, c.fin, p.nombre_completo
+$sqlCitas = "SELECT c.id, c.inicio, c.fin, p.nombre_completo
     FROM tb_cita AS c
     INNER JOIN tb_paciente AS paciente ON c.id_tb_paciente = paciente.id
     INNER JOIN tb_usuario AS usuario ON paciente.id_tb_usuario = usuario.id
@@ -106,50 +130,40 @@ $sqlCitas = "SELECT c.inicio, c.fin, p.nombre_completo
       AND c.cancelacion IS NULL
       AND c.inicio < ?
       AND c.fin > ?
-    ORDER BY c.inicio";
+    ORDER BY c.inicio, c.id";
 
 $stmtCitas = $db->prepare($sqlCitas);
 $stmtCitas->bind_param("iss", $idNutriologo, $finBloqueo, $inicioBloqueo);
 $stmtCitas->execute();
 
 $citasCoincidentes = $stmtCitas->get_result()->fetch_all(MYSQLI_ASSOC);
+$huellaCitas = hash("sha256", json_encode($citasCoincidentes));
+
+if (!empty($bloqueoConfirmado) && (!isset($pendiente["huella_citas"]) || !hash_equals($pendiente["huella_citas"], $huellaCitas))) {
+    $db->rollback();
+    unset($_SESSION["bloqueo_pendiente"]);
+    notificarYVolver("Las citas cambiaron. Revisa el bloqueo y vuelve a intentarlo.", "horariosNutriologo.php");
+}
 
 
-// MOSTRAR LAS CITAS QUE COINCIDEN CON EL BLOQUEO
+// MOSTRAR EN MIS HORARIOS LAS CITAS QUE COINCIDEN CON EL BLOQUEO
 if (count($citasCoincidentes) > 0 && empty($bloqueoConfirmado)) {
-    echo "<h2>Tienes citas programadas en este horario</h2>";
-
-    foreach ($citasCoincidentes as $cita) {
-        echo "<p>";
-        echo htmlspecialchars($cita["nombre_completo"]);
-        echo " — ";
-        echo htmlspecialchars($cita["inicio"]);
-        echo " a ";
-        echo htmlspecialchars($cita["fin"]);
-        echo "</p>";
-    }
-
-    echo "<p>Las citas no se cancelarán automáticamente.</p>";
-    //GUARDAR TEMPORALMENTE LOS DATOS PARA LA CONFIRMACIÓN
-$token = bin2hex(random_bytes(32));
-
-$_SESSION["bloqueo_pendiente"] = [
-    "fecha" => $fecha,
-    "tipo" => $tipo,
-    "inicio" => $inicio,
-    "fin" => $fin,
-    "token" => $token
-];
-
-// MOSTRAR LAS OPCIONES PARA CONTINUAR O REGRESAR
-echo '<p>Si continúas, deberás avisar a los pacientes y reprogramar sus citas.</p>';
-
-echo '<form action="confirmarBloqueo.php" method="post">';
-echo '<input type="hidden" name="token" value="' . htmlspecialchars($token) . '">';
-echo '<button type="submit">Sí, bloquear de todos modos</button>';
-echo '</form>';
-
-echo '<p><a href="horariosNutriologo.php">No, regresar a Mis horarios</a></p>';
+    $token = bin2hex(random_bytes(32));
+    $_SESSION["bloqueo_pendiente"] = [
+        "fecha" => $fecha,
+        "tipo" => $tipo,
+        "inicio" => $inicio,
+        "fin" => $fin,
+        "token" => $token,
+        "huella_citas" => $huellaCitas
+    ];
+    $_SESSION["aviso_horario"] = [
+        "tipo" => "bloqueo",
+        "token" => $token,
+        "citas" => $citasCoincidentes
+    ];
+    $db->rollback();
+    header("Location: horariosNutriologo.php");
     exit;
 }
 // GUARDAR EL BLOQUEO DEL NUTRIÓLOGO
@@ -169,9 +183,11 @@ $stmtBloqueo->bind_param(
 );
 
 $stmtBloqueo->execute();
+$db->commit();
 
 // ELIMINAR LA CONFIRMACIÓN TEMPORAL
 unset($_SESSION["bloqueo_pendiente"]);
 
-echo "Bloqueo guardado correctamente.";
-echo '<p><a href="horariosNutriologo.php">Volver a Mis horarios</a></p>';
+$_SESSION["mensaje_horario"] = "Bloqueo guardado correctamente.";
+header("Location: horariosNutriologo.php");
+exit;

@@ -6,7 +6,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
 $contrasena = $_POST["contrasena"] ?? "";
 //  echo "El formulario llego correctamente";
 // BUSCAR LA CUENTA Y SU ROL POR CORREO
-$sql = "SELECT tb_usuario.id, tb_usuario.contrasena_hash,
+$sql = "SELECT tb_usuario.id, tb_usuario.usuario, tb_usuario.contrasena_hash,
                cat_rol.descripcion AS rol
         FROM tb_usuario
         INNER JOIN tb_persona
@@ -14,7 +14,8 @@ $sql = "SELECT tb_usuario.id, tb_usuario.contrasena_hash,
         INNER JOIN cat_rol
             ON tb_usuario.id_cat_rol = cat_rol.id
         WHERE tb_persona.correo = ?
-          AND tb_usuario.activo = 1";
+          AND tb_usuario.activo = 1
+          AND cat_rol.activo = 1";
 
 $stmt = $db->prepare($sql);
 $stmt->bind_param("s", $correo);
@@ -32,12 +33,16 @@ if ($usuario && password_verify($contrasena, $usuario["contrasena_hash"])) {
     $_SESSION["usuario_id"] = $usuario["id"];
     $_SESSION["rol"] = $usuario["rol"];
 
+    // GUARDAR EL NOMBRE DE USUARIO EN LA SESIÓN
+    $_SESSION["nombre_usuario"] = $usuario["usuario"];
+
 
     // ENVIAR AL USUARIO A LA PÁGINA PRINCIPAL
     header("Location: index.php");
     exit;
 } else {
-    echo "Correo o contraseña incorrectos.";
+    header("Location: iniciarSesion.html?error=credenciales");
+    exit;
 }
 }
 ?>

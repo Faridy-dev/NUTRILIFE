@@ -1,3 +1,14 @@
+<?php
+// COMPROBAR QUE LA PERSONA HAYA INICIADO SESIÓN
+session_start();
+if (!isset($_SESSION["usuario_id"], $_SESSION["rol"])) {
+    header("Location: iniciarSesion.html");
+    exit;
+}
+require "conexion.php";
+require "verificarCuentaActiva.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,10 +16,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enfoque Nutricional-Nutrilife</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/mensajes.js" defer></script>
 </head>
 <body>
 
-    <div id="navbar-placeholder"></div>
+    <div id="navbar-placeholder"
+     data-sesion="<?php echo isset($_SESSION['usuario_id']) ? '1' : '0'; ?>"
+     data-usuario="<?php echo htmlspecialchars($_SESSION['nombre_usuario'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+     data-paciente="<?php echo ($_SESSION['rol'] ?? '') === 'Paciente' ? '1' : '0'; ?>"
+     data-nutriologo="<?php echo ($_SESSION['rol'] ?? '') === 'Nutriologo' ? '1' : '0'; ?>"
+     data-administrador="<?php echo ($_SESSION['rol'] ?? '') === 'Administrador' ? '1' : '0'; ?>">
+</div>
     <section class="contenedor-enfoque">
         <p class="subtitulo-metodologia"> METODOLOGÍA Y ENFOQUE</p>
         <h1 class="titulo-principal">¿Cuál es nuestro enfoque nutricional?</h1>
@@ -52,7 +70,7 @@
 
                 <td class="tarjeta-oscura">
                     <h3 class="paso paso-tres">03. Seguimiento y Éxito</h3>
-                    <p>Recibe Recordatorios automáticos y asiste a tus consultas de control.</p>
+                    <p>Consulta tus próximas citas y asiste a tus consultas de control.</p>
                 </td>
             </tr>
             </table>
